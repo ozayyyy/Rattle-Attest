@@ -1,0 +1,35 @@
+[build-system]
+requires = ["setuptools>=61"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "rattle-verdict-auditor"
+version = "0.1.0"
+description = "Rattle Verdict Auditor (Rattle Attest) — audit verdict axioms & trust base of verified Rattle/AnTT programs in CI. SBOM for proofs: parse NAME.verdict.axioms, antt report JSON and antt-project.json, diff against a baseline, gate on new axioms, foreign (FFI) contracts, unproved modules and native extensions."
+readme = "README.md"
+requires-python = ">=3.10"
+license = { text = "Apache-2.0" }
+keywords = [
+    "rattle", "antt", "anthropic", "formal-verification", "proof-assistant",
+    "verdict-axioms", "trust-base", "attestation", "sbom", "supply-chain",
+    "ci-gate", "dependent-types", "verified-compilation", "audit",
+]
+classifiers = [
+    "Development Status :: 3 - Alpha",
+    "Intended Audience :: Developers",
+    "License :: OSI Approved :: Apache Software License",
+    "Programming Language :: Python :: 3",
+    "Topic :: Security",
+    "Topic :: Software Development :: Quality Assurance",
+]
+dependencies = []
+
+[project.scripts]
+rattle-verdict-auditor = "rattle_verdict_auditor.cli:entry"
+
+[project.urls]
+Homepage = "https://github.com/ozayyyy/Rattle-Attest"
+Upstream = "https://github.com/anthropics/rattle"
+
+[tool.setuptools.packages.find]
+include = ["rattle_verdict_auditor*"]

@@ -1,0 +1,46 @@
+# Rattle Verdict Auditor — CI gate for verified Rattle/AnTT programs.
+# Fails the build if a new verdict axiom, foreign (FFI) contract, unproved
+# module or native extension appears versus the committed baseline, or if
+# the trust-base policy is violated. Copy into .github/workflows/.
+name: rattle-trust-base
+
+on: [push, pull_request]
+
+jobs:
+  verdict-audit:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+
+      - name: Install rattle-verdict-auditor
+        run: pip install git+https://github.com/ozayyyy/Rattle-Attest
+
+      # Build your Rattle program / run `antt report` before this step so
+      # NAME.verdict.axioms and *.report.json artifacts exist, e.g.:
+      #   bazel build //app:app        # writes app.verdict.axioms if conditional
+      #   antt report src > report.json
+
+      - name: Trust-base attestation (report)
+        run: |
+          rattle-verdict-auditor report build/ \
+            --json-out attestation.json --md-out attestation.md
+          cat attestation.md >> "$GITHUB_STEP_SUMMARY"
+
+      - name: Trust-base gate (baseline diff + policy)
+        run: |
+          rattle-verdict-auditor check build/ \
+            --baseline trust-baseline.json \
+            --policy trust-policy.json
+
+      - name: Upload attestation
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: rattle-trust-base-attestation
+          path: |
+            attestation.json
+            attestation.md

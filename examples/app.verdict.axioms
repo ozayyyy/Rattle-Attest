@@ -1,0 +1,7 @@
+this verdict is conditional: its proofs may use these axioms
+
+axiom Prim.Axiom.lem, in Prim
+    axiom "Prim.Axiom.lem" {ℓ} : "Prim.Axiom.Lem" {ℓ}
+
+axiom Added.postulate, in Added
+    axiom "Added.postulate" : "Prim.Native.Nat.◌≤◌" (\nat 1) (\nat 9)

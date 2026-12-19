@@ -1,0 +1,19 @@
+this verdict is conditional: the program's MIR keeps `main`'s contract if these axioms hold
+
+axiom numbers::last, of the symbol `last`
+    // Its type is `fn(&'0 mut u32, &'1 mut u32) -> ()`.
+    #[total]
+    safe fn last(a: &mut u32, b: &mut u32);
+
+axiom assuming::text::drop, of the symbol `drop`
+    // Drops a `std::string::String`.
+    // `assuming::text::Text` is a handle to a `std::string::String`.
+    fn drop(&mut self);
+
+Each also says that what it gives is valid at its type, and that it doesn't exit unless it is unconfined.
+No theorem covers the executable. It also trusts the backend, the link, libc and all other code in the image.
+
+this verdict is conditional: its proofs may use these axioms
+
+axiom Prim.Axiom.ac, in Prim
+    axiom "Prim.Axiom.ac" {ℓ} : "Prim.Axiom.Ac" {ℓ}

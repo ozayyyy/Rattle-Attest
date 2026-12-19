@@ -1,0 +1,23 @@
+Rattle Verdict Auditor (Rattle Attest)
+Copyright 2026 Osama Asghar
+
+Licensed under the Apache License, Version 2.0 (see LICENSE).
+
+This product includes test fixtures copied from anthropics/rattle
+(commit 3237c1496bb7566637d2bacf51c67d8c984d4e56, Apache-2.0,
+Copyright 2026 Anthropic PBC):
+
+- tests/fixtures/axiom.report.json
+  (antt/fixtures/surface/accept/axioms/AnAxiomOnAnUnfoldingLineIsIdle.report.json)
+- tests/fixtures/accepted.report.json
+  (antt/fixtures/surface/accept/hits/DeadTubeInFace.report.json)
+- tests/fixtures/holes.report.json
+  (antt/fixtures/surface/report/HoledDefinitionAdmittedBySignature.report.json)
+- tests/fixtures/antt-project.json
+  (antt/lib/reals-classical/antt-project.json)
+
+The sample files under examples/ are synthetic, written in the artifact
+format documented by upstream; they are not upstream compiler output.
+
+This project is not affiliated with or endorsed by Anthropic.
+"Rattle" and "AnTT" are Anthropic's project names, used descriptively.

@@ -1,0 +1,1 @@
+{"allow_foreign":false,"banned_axioms":[],"banned_native_extensions":[],"fail_on_new":["logic_axioms","foreign_axioms","native_extensions","unproved"],"max_foreign_axioms":0,"max_logic_axioms":4,"max_native_extensions":2,"max_unproved":0,"require_clean_trust":true}
