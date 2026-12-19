@@ -2,7 +2,7 @@
 
 Formats grounded in anthropics/rattle @ 3237c149:
 
-1. ``NAME.verdict.axioms`` — written beside a verified executable.
+1. ``NAME.verdict.axioms``, written beside a verified executable.
    Writer: ``rattle/compiler/cli/rattle/src/axioms.rt`` (``list`` /
    ``list_of_logic`` / ``describe``) and ``proofs.rt:list_axioms``.
    Two shapes:
@@ -46,7 +46,7 @@ Formats grounded in anthropics/rattle @ 3237c149:
    ``file``, ``origin``, ``reused_declarations``, ``elaborated_this_run``.
    Verdict vocabulary: ``antt/crates/antt-cli/src/lib.rs`` help text.
 
-3. ``antt-project.json`` — keys ``name``, ``src``, ``mounts``,
+3. ``antt-project.json``, keys ``name``, ``src``, ``mounts``,
    ``native-extensions``, ``axioms`` (``antt/docs/packaging.md`` §2.2;
    examples under ``antt/lib/*/antt-project.json``). Unknown keys are
    ignored by AnTT, so we warn: a typo like ``"mount"`` silently does

@@ -1,4 +1,4 @@
-# Rattle Verdict Auditor — CI gate for verified Rattle/AnTT programs.
+# Rattle Verdict Auditor: CI gate for verified Rattle/AnTT programs.
 # Fails the build if a new verdict axiom, foreign (FFI) contract, unproved
 # module or native extension appears versus the committed baseline, or if
 # the trust-base policy is violated. Copy into .github/workflows/.

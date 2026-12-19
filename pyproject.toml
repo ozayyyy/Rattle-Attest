@@ -5,7 +5,7 @@ build-backend = "setuptools.build_meta"
 [project]
 name = "rattle-verdict-auditor"
 version = "0.1.0"
-description = "Rattle Verdict Auditor (Rattle Attest) — audit verdict axioms & trust base of verified Rattle/AnTT programs in CI. SBOM for proofs: parse NAME.verdict.axioms, antt report JSON and antt-project.json, diff against a baseline, gate on new axioms, foreign (FFI) contracts, unproved modules and native extensions."
+description = "Rattle Verdict Auditor (Rattle Attest): audit verdict axioms & trust base of verified Rattle/AnTT programs in CI. SBOM for proofs: parse NAME.verdict.axioms, antt report JSON and antt-project.json, diff against a baseline, gate on new axioms, foreign (FFI) contracts, unproved modules and native extensions."
 readme = "README.md"
 requires-python = ">=3.10"
 license = { text = "Apache-2.0" }

@@ -281,37 +281,37 @@ def render_markdown(att: dict) -> str:
         return f"\n\n  ```\n{indented}\n  ```"
 
     section("Foreign (FFI) contract axioms", [
-        f"- `{e['name']}` (symbol `{e.get('symbol', '?')}`) — {e['source_file']}"
+        f"- `{e['name']}` (symbol `{e.get('symbol', '?')}`), {e['source_file']}"
         + (fenced(e["contract"]) if e.get("contract") else "")
         for e in att["foreign_axioms"]])
     section("Logic axioms", [
-        f"- `{e['name']}` — {e['source_file']}"
+        f"- `{e['name']}`, {e['source_file']}"
         + (f" (via {e['via']})" if e.get("via") else "")
         + (fenced(e["statement"]) if e.get("statement") else "")
         for e in att["logic_axioms"]])
     section("Axioms reached (transitively)", [f"- `{n}`" for n in att["axioms_reached"]])
     section("Native extensions", [
-        f"- `{e['name']}` — {e['source_file']} (via {e.get('via', '?')})"
+        f"- `{e['name']}`, {e['source_file']} (via {e.get('via', '?')})"
         for e in att["native_extensions"]])
     section("Unproved / hole / rejected items", [
-        f"- `{e.get('name')}` in `{e.get('module', e.get('source_file'))}` — {e.get('reason', e.get('status'))}"
+        f"- `{e.get('name')}` in `{e.get('module', e.get('source_file'))}`, {e.get('reason', e.get('status'))}"
         for e in att["unproved"]])
     section("Not kernel-checked this run (cache-trusted or assumed)", [
         f"- `{e['name']}` ({e['status']}) in `{e['module']}`"
         + (" [reused from cache]" if e.get("reused") else "")
         for e in att["not_kernel_checked"]])
     section("Cache-trusted reports (trust.clean = false / on_trust)", [
-        f"- `{e['module']}` — on_trust={e['on_trust']}, elsewhere={e['on_trust_elsewhere']}, "
+        f"- `{e['module']}`, on_trust={e['on_trust']}, elsewhere={e['on_trust_elsewhere']}, "
         f"origin={e['origin']!r} ({e['source_file']})"
         for e in att["cache_trusted"]])
     section("Project allowances (antt-project.json)", [
-        f"- `{p['name']}` — axioms={p['axioms']}, native-extensions={p['native_extensions']}, "
+        f"- `{p['name']}`, axioms={p['axioms']}, native-extensions={p['native_extensions']}, "
         f"mounts={p['mounts']} ({p['source_file']})"
         for p in att["project_allowances"]])
     section("Build allowances (BUILD.bazel, heuristic scan)", [
         f"- axioms={b['axioms']} ({b['source_file']})" for b in att["build_allowances"]])
     section("AnTT reports", [
-        f"- `{r['module']}` — verdict `{r['verdict']}`, {r['kernel_checked']}/{r['declarations']} "
+        f"- `{r['module']}`, verdict `{r['verdict']}`, {r['kernel_checked']}/{r['declarations']} "
         f"declarations kernel-checked, trust.clean={r['trust_clean']}, origin={r['origin']!r}"
         for r in att["reports"]])
     section("Findings (stale axioms / unicode forgery)", [
@@ -320,7 +320,7 @@ def render_markdown(att: dict) -> str:
     section("Warnings", [f"- {w}" for w in att["warnings"]])
     out.append(
         "_Absence of a `.verdict.axioms` file means a proved verdict used no logic "
-        "axioms — or that no verdict was built. This attestation covers only the "
+        "axioms, or that no verdict was built. This attestation covers only the "
         "artifacts scanned; it does not prove a binary was built from them._")
     return "\n".join(out) + "\n"
 
